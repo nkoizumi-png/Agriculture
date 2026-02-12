@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本の農林業界 組織図・相関図</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c5530;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+            border-bottom: 4px solid #4a7c4e;
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .statistics {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4a7c4e;
+        }
+        
+        .statistics h2 {
+            color: #2c5530;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-item strong {
+            color: #2c5530;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        
+        .stat-value {
+            font-size: 1.8em;
+            color: #4a7c4e;
+            font-weight: bold;
+        }
+        
+        .layer {
+            margin-bottom: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .layer-header {
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.4em;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .layer-badge {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.7em;
+        }
+        
+        .layer1 .layer-header { background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); }
+        .layer2 .layer-header { background: linear-gradient(135deg, #2e7d32 0%, #388e3c 100%); }
+        .layer3 .layer-header { background: linear-gradient(135deg, #388e3c 0%, #43a047 100%); }
+        .layer4 .layer-header { background: linear-gradient(135deg, #43a047 0%, #66bb6a 100%); }
+        .layer5 .layer-header { background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%); }
+        .layer6 .layer-header { background: linear-gradient(135deg, #6d4c41 0%, #8d6e63 100%); }
+        .layer7 .layer-header { background: linear-gradient(135deg, #0277bd 0%, #0288d1 100%); }
+        .layer8 .layer-header { background: linear-gradient(135deg, #f57c00 0%, #fb8c00 100%); }
+        
+        .layer-content {
+            padding: 25px;
+            background: #fafafa;
+        }
+        
+        .layer-description {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4a7c4e;
+            color: #555;
+        }
+        
+        .organizations {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .org-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #4a7c4e;
+        }
+        
+        .org-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .org-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c5530;
+            margin-bottom: 10px;
+        }
+        
+        .org-detail {
+            margin: 8px 0;
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .org-detail label {
+            font-weight: bold;
+            color: #4a7c4e;
+            display: inline-block;
+            min-width: 100px;
+        }
+        
+        .org-feature {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #2c5530;
+        }
+        
+        .flow-diagram {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .flow-diagram h3 {
+            color: #2c5530;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+        
+        .flow-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .flow-step {
+            flex: 1;
+            min-width: 150px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #2c5530;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .flow-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: #4a7c4e;
+        }
+        
+        .contract-section {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid #f57c00;
+        }
+        
+        .contract-section h3 {
+            color: #e65100;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+        
+        .contract-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .contract-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .contract-item strong {
+            color: #e65100;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .solution-section {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid #1976d2;
+        }
+        
+        .solution-section h3 {
+            color: #0d47a1;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .solution-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .solution-card h4 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #64b5f6;
+            padding-bottom: 8px;
+        }
+        
+        .solution-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .solution-card li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #555;
+        }
+        
+        .solution-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #1976d2;
+            font-weight: bold;
+        }
+        
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .matrix-table th {
+            background: #2c5530;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .matrix-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+        }
+        
+        .matrix-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .strength-high { color: #d32f2f; font-weight: bold; }
+        .strength-medium { color: #f57c00; font-weight: bold; }
+        .strength-low { color: #388e3c; font-weight: bold; }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .org-card, .flow-step {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .organizations {
+                grid-template-columns: 1fr;
+            }
+            .flow-steps {
+                flex-direction: column;
+            }
+            .flow-step:not(:last-child)::after {
+                content: '↓';
+                right: 50%;
+                bottom: -25px;
+                top: auto;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌾 日本の農林業界 組織図・相関図 🌲</h1>
+        <p class="subtitle">協同組合を中心とした多層構造と業界全体のエコシステム</p>
+        
+        <div class="statistics">
+            <h2>📊 業界統計データ（2024年）</h2>
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <strong>農業経営体数</strong>
+                    <div class="stat-value">88.3万</div>
+                    <small>前年比5.0%減</small>
+                </div>
+                <div class="stat-item">
+                    <strong>基幹的農業従事者</strong>
+                    <div class="stat-value">111.4万人</div>
+                    <small>平均年齢69.2歳</small>
+                </div>
+                <div class="stat-item">
+                    <strong>JA組合員数</strong>
+                    <div class="stat-value">約1,000万人</div>
+                    <small>正・准組合員合計</small>
+                </div>
+                <div class="stat-item">
+                    <strong>森林組合数</strong>
+                    <div class="stat-value">602組合</div>
+                    <small>組合員約140万人</small>
+                </div>
+                <div class="stat-item">
+                    <strong>農機生産額</strong>
+                    <div class="stat-value">3,486億円</div>
+                    <small>2024年実績</small>
+                </div>
+                <div class="stat-item">
+                    <strong>農業総産出額</strong>
+                    <div class="stat-value">約9兆円</div>
+                    <small>年間推定</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第1層：全国統括組織 -->
+        <div class="layer layer1">
+            <div class="layer-header">
+                <span>第1層：全国統括組織（協同組合の最上位）</span>
+                <span class="layer-badge">National Level</span>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    <strong>役割：</strong>全国レベルでの政策提言、組織調整、経済事業の統括。JAグループと森林組合グループの全国本部が該当。農林中央金庫は金融面での中核を担う。
+                </div>
+                <div class="organizations">
+                    <div class="org-card">
+                        <div class="org-name">JA全中（全国農業協同組合中央会）</div>
+                        <div class="org-detail"><label>設立：</label>1954年（2019年一般社団法人化）</div>
+                        <div class="org-detail"><label>本部：</label>東京都千代田区</div>
+                        <div class="org-detail"><label>会員：</label>全国のJA、都道府県中央会</div>
+                        <div class="org-detail"><label>機能：</label>代表・総合調整・経営相談</div>
+                        <div class="org-feature">
+                            JAグループ全体の司令塔。政策提言、組織間調整、経営指導を担当。農業改革の推進役。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">JA全農（全国農業協同組合連合会）</div>
+                        <div class="org-detail"><label>設立：</label>1972年（全販連・全購連統合）</div>
+                        <div class="org-detail"><label>本部：</label>東京都千代田区</div>
+                        <div class="org-detail"><label>職員数：</label>約10,000名</div>
+                        <div class="org-detail"><label>事業内容：</label>農畜産物販売・生産資材供給</div>
+                        <div class="org-detail"><label>都府県本部：</label>32本部</div>
+                        <div class="org-feature">
+                            経済事業の全国統括組織。生産者と消費者を結ぶ流通の要。青果物の約80%が経由。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">農林中央金庫（農林中金）</div>
+                        <div class="org-detail"><label>設立：</label>1923年</div>
+                        <div class="org-detail"><label>本部：</label>東京都千代田区</div>
+                        <div class="org-detail"><label>貯金残高：</label>約109兆円</div>
+                        <div class="org-detail"><label>貸出金：</label>約26兆円</div>
+                        <div class="org-detail"><label>従業員：</label>約3,400名</div>
+                        <div class="org-feature">
+                            JAバンクの全国中央機関。民間最大級の金融機関。国内外での資金運用と農林水産業への融資。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">JA共済連（全国共済農業協同組合連合会）</div>
+                        <div class="org-detail"><label>設立：</label>1951年</div>
+                        <div class="org-detail"><label>本部：</label>東京都千代田区</div>
+                        <div class="org-detail"><label>共済保有高：</label>約230兆円</div>
+                        <div class="org-detail"><label>総資産：</label>約60兆円</div>
+                        <div class="org-feature">
+                            生命共済・損害共済を提供。「ひと・いえ・くるま」の総合保障。組合員と地域住民の生活保障。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">全森連（全国森林組合連合会）</div>
+                        <div class="org-detail"><label>愛称：</label>JForest</div>
+                        <div class="org-detail"><label>本部：</label>東京都千代田区</div>
+                        <div class="org-detail"><label>会員：</label>46都道府県森林組合連合会+大阪府森林組合</div>
+                        <div class="org-detail"><label>事業：</label>林業経営支援、木材販売、人材育成</div>
+                        <div class="org-feature">
+                            森林組合系統の全国組織。森林施業の約50%を担う。緑の雇用事業、森林プランナー育成を推進。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第2層：都道府県連合会 -->
+        <div class="layer layer2">
+            <div class="layer-header">
+                <span>第2層：都道府県連合会（県域統括組織）</span>
+                <span class="layer-badge">Prefectural Level</span>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    <strong>役割：</strong>都道府県単位での事業調整、広域流通、金融サービス提供。全国組織と地域JAの橋渡し役。
+                </div>
+                <div class="organizations">
+                    <div class="org-card">
+                        <div class="org-name">JA都道府県中央会</div>
+                        <div class="org-detail"><label>数：</label>47都道府県</div>
+                        <div class="org-detail"><label>機能：</label>県内JAの指導・監査・調整</div>
+                        <div class="org-feature">
+                            都道府県内のJAをとりまとめ。経営指導、教育研修、監査業務を実施。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">JA経済連（経済農協連）</div>
+                        <div class="org-detail"><label>現存数：</label>8道県（北海道、静岡、愛知、福井、和歌山、熊本、宮崎、鹿児島）</div>
+                        <div class="org-detail"><label>特例：</label>ホクレン（北海道）は独立性が高い</div>
+                        <div class="org-detail"><label>他32都府県：</label>全農都府県本部に統合済み</div>
+                        <div class="org-feature">
+                            農畜産物の広域販売、生産資材の共同購入。県域での経済事業を統括。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">JA信連（信用農協連）</div>
+                        <div class="org-detail"><label>数：</label>32道県</div>
+                        <div class="org-detail"><label>事業：</label>県域金融機関としてJAの資金を集約</div>
+                        <div class="org-feature">
+                            JAバンクの中間組織。県内JAからの預金を農林中金に繋ぐ。地域金融の調整役。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">都道府県森林組合連合会</div>
+                        <div class="org-detail"><label>数：</label>46道府県（大阪除く）</div>
+                        <div class="org-detail"><label>機能：</label>県内森林組合の指導、木材販売、林業機械斡旋</div>
+                        <div class="org-feature">
+                            県内森林組合を統括。素材（丸太）の共同販売、林業技術指導、補助金申請サポート。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">県JA（県域単協）</div>
+                        <div class="org-detail"><label>該当県：</label>奈良、島根、山口、香川、高知、佐賀、沖縄（7県）</div>
+                        <div class="org-detail"><label>特徴：</label>県内JA統合により1県1JAを実現</div>
+                        <div class="org-feature">
+                            県全体を事業区域とする単一農協。経済事業から信用・共済まで一貫運営。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第3層：地域農協・森林組合 -->
+        <div class="layer layer3">
+            <div class="layer-header">
+                <span>第3層：地域農協・森林組合（市町村・地域単位）</span>
+                <span class="layer-badge">Local Level</span>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    <strong>役割：</strong>組合員（農家・森林所有者）への直接サービス提供。営農指導、集荷、金融、共済の窓口。地域密着型の事業展開。
+                </div>
+                <div class="organizations">
+                    <div class="org-card">
+                        <div class="org-name">総合農協（JA単協）</div>
+                        <div class="org-detail"><label>数：</label>約550組合（2024年）</div>
+                        <div class="org-detail"><label>組合員：</label>正組合員約400万、准組合員約600万</div>
+                        <div class="org-detail"><label>事業：</label>営農指導、販売、購買、信用、共済</div>
+                        <div class="org-feature">
+                            地域農家の総合窓口。信用・共済・経済事業を一体運営。合併により大型化が進行中。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">専門農協</div>
+                        <div class="org-detail"><label>種類：</label>酪農、果樹、園芸、畜産など</div>
+                        <div class="org-detail"><label>特徴：</label>特定品目に特化した協同組合</div>
+                        <div class="org-feature">
+                            作目別の専門組織。高度な技術指導と共同販売。欧州型の専門特化モデル。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">森林組合</div>
+                        <div class="org-detail"><label>数：</label>602組合</div>
+                        <div class="org-detail"><label>組合員：</label>約140万人</div>
+                        <div class="org-detail"><label>職員：</label>約6,400人、作業員約12,500人</div>
+                        <div class="org-detail"><label>カバー率：</label>民有林総面積の約61%</div>
+                        <div class="org-feature">
+                            森林所有者の協同組合。施業受託、森林施業計画、資材供給、林産物販売。森林整備の中核組織。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">生産森林組合</div>
+                        <div class="org-detail"><label>数：</label>約2,693組合</div>
+                        <div class="org-detail"><label>組合員：</label>約22万人</div>
+                        <div class="org-detail"><label>特徴：</label>狭い地区の共有地を共同経営</div>
+                        <div class="org-feature">
+                            入会地や共有林の経営組織。小規模・地域密着型。森林の共同管理・収益分配。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第4層：農業生産者・森林所有者 -->
+        <div class="layer layer4">
+            <div class="layer-header">
+                <span>第4層：農業生産者・森林所有者（組合員・実働層）</span>
+                <span class="layer-badge">Producer Level</span>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    <strong>役割：</strong>農畜産物・木材の実際の生産者。協同組合の出資者・利用者。高齢化と後継者不足が深刻な課題。
+                </div>
+                <div class="organizations">
+                    <div class="org-card">
+                        <div class="org-name">個人経営体（農家）</div>
+                        <div class="org-detail"><label>数：</label>84.2万経営体（2024年）</div>
+                        <div class="org-detail"><label>内訳：</label>主業17.7万、準主業10.2万、副業的56.4万</div>
+                        <div class="org-detail"><label>従事者平均年齢：</label>69.2歳</div>
+                        <div class="org-feature">
+                            日本農業の大部分を占める。小規模・兼業が多い。高齢化と担い手不足が課題。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">農業法人（団体経営体）</div>
+                        <div class="org-detail"><label>数：</label>4.1万経営体（2024年）</div>
+                        <div class="org-detail"><label>平均従事者：</label>20.8名</div>
+                        <div class="org-detail"><label>経営者平均年齢：</label>58.4歳</div>
+                        <div class="org-detail"><label>女性参画率：</label>52.4%</div>
+                        <div class="org-feature">
+                            法人化による規模拡大・効率化を実現。若手経営者が多く、スマート農業導入積極的。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">森林所有者（個人・法人）</div>
+                        <div class="org-detail"><label>数：</label>約140万人（森林組合組合員）</div>
+                        <div class="org-detail"><label>民有林面積：</label>約1,700万ha（国土の約45%）</div>
+                        <div class="org-detail"><label>特徴：</label>小規模・分散所有が多数</div>
+                        <div class="org-feature">
+                            不在村森林所有者の増加。世代交代による相続放棄も。森林組合への施業委託が主流。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">新規就農者</div>
+                        <div class="org-detail"><label>年間：</label>約5万人（2023年）</div>
+                        <div class="org-detail"><label>内訳：</label>自営就農、雇用就農</div>
+                        <div class="org-detail"><label>支援：</label>経営開始資金、農業大学校</div>
+                        <div class="org-feature">
+                            49歳以下は基幹的農業従事者の11.2%。若手育成が業界の最重要課題。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第5層：流通・卸売 -->
+        <div class="layer layer5">
+            <div class="layer-header">
+                <span>第5層：流通・卸売市場（農畜産物・木材の集散地）</span>
+                <span class="layer-badge">Distribution Level</span>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    <strong>役割：</strong>生産者から小売・加工業者への橋渡し。価格形成、品質管理、物流拠点。
+                </div>
+                <div class="organizations">
+                    <div class="org-card">
+                        <div class="org-name">中央卸売市場</div>
+                        <div class="org-detail"><label>数：</label>全国64市場</div>
+                        <div class="org-detail"><label>代表例：</label>大田市場、築地市場跡地、大阪市場</div>
+                        <div class="org-detail"><label>取扱品目：</label>青果、水産、食肉、花き</div>
+                        <div class="org-feature">
+                            農水省認可の中核市場。せり取引による公正な価格形成。全国の農産物流通の要。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">地方卸売市場</div>
+                        <div class="org-detail"><label>数：</label>全国約1,000市場</div>
+                        <div class="org-detail"><label>特徴：</label>地域密着型、小規模流通</div>
+                        <div class="org-feature">
+                            地域の青果物・鮮魚を扱う。中央卸売市場との連携で広域流通を支える。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">木材市場（原木市場）</div>
+                        <div class="org-detail"><label>数：</label>全国約200市場</div>
+                        <div class="org-detail"><label>機能：</label>丸太のせり取引、製材所への供給</div>
+                        <div class="org-feature">
+                            森林組合が出荷した素材（丸太）を取引。製材業者、木材加工業者が買付。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">青果仲卸・卸売業者</div>
+                        <div class="org-detail"><label>機能：</label>市場内での仕分け・小分け・配送</div>
+                        <div class="org-detail"><label>顧客：</label>スーパー、飲食店、食品メーカー</div>
+                        <div class="org-feature">
+                            市場機能の実働部隊。小売・外食への安定供給を実現。物流効率化が課題。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第6層：資材・機械メーカー -->
+        <div class="layer layer6">
+            <div class="layer-header">
+                <span>第6層：農業機械・資材メーカー（生産インフラ供給）</span>
+                <span class="layer-badge">Equipment & Material</span>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    <strong>役割：</strong>農林業の生産性を支える機械・資材の製造・販売。スマート農業への技術革新を牽引。
+                </div>
+                <div class="organizations">
+                    <div class="org-card">
+                        <div class="org-name">クボタ</div>
+                        <div class="org-detail"><label>売上高：</label>約2兆8,000億円（2023年度、全社）</div>
+                        <div class="org-detail"><label>農機売上：</label>約2兆円</div>
+                        <div class="org-detail"><label>従業員：</label>約45,000名</div>
+                        <div class="org-detail"><label>シェア：</label>国内トップ、世界3位</div>
+                        <div class="org-feature">
+                            トラクター、田植機、コンバインの総合メーカー。海外売上比率70%超。スマート農業に注力。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">ヤンマーHD</div>
+                        <div class="org-detail"><label>売上高：</label>約9,000億円（2023年度、全社）</div>
+                        <div class="org-detail"><label>農機売上：</label>約3,000億円</div>
+                        <div class="org-detail"><label>従業員：</label>約20,000名</div>
+                        <div class="org-detail"><label>強み：</label>エンジン技術、建機・船舶も展開</div>
+                        <div class="org-feature">
+                            ディーゼルエンジンの老舗。農機から産業機械まで多角化。アジア市場に強み。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">井関農機（ISEKI）</div>
+                        <div class="org-detail"><label>売上高：</label>約1,800億円（2023年度）</div>
+                        <div class="org-detail"><label>従業員：</label>約3,000名</div>
+                        <div class="org-detail"><label>本社：</label>愛媛県松山市</div>
+                        <div class="org-feature">
+                            田植機のパイオニア。北米・欧州・アジアに展開。スマート農業の先駆者。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">三菱マヒンドラ農機</div>
+                        <div class="org-detail"><label>本社：</label>島根県松江市</div>
+                        <div class="org-detail"><label>特徴：</label>三菱とインドMahindraの合弁</div>
+                        <div class="org-feature">
+                            中型トラクターに強み。地方に根付いた製造・販売体制。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">やまびこ</div>
+                        <div class="org-detail"><label>売上高：</label>約1,700億円（2023年度）</div>
+                        <div class="org-detail"><label>主力製品：</label>刈払機、チェーンソー</div>
+                        <div class="org-detail"><label>ブランド：</label>共立、新ダイワ、エコー</div>
+                        <div class="org-feature">
+                            小型屋外作業機械のトップメーカー。林業機械にも強み。世界100カ国以上に展開。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">丸山製作所</div>
+                        <div class="org-detail"><label>創業：</label>1895年</div>
+                        <div class="org-detail"><label>主力：</label>噴霧機、防除機</div>
+                        <div class="org-feature">
+                            農薬散布機のトップシェア。動力噴霧器、スピードスプレーヤーを展開。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">肥料メーカー（片倉コープアグリ等）</div>
+                        <div class="org-detail"><label>事業：</label>化成肥料、有機肥料の製造・販売</div>
+                        <div class="org-detail"><label>流通：</label>全農・JAルート中心</div>
+                        <div class="org-feature">
+                            農業生産に不可欠な肥料供給。原料は海外依存度高い。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">農薬メーカー（日本農薬、クミアイ化学等）</div>
+                        <div class="org-detail"><label>事業：</label>殺虫剤、除草剤、殺菌剤の製造</div>
+                        <div class="org-detail"><label>規制：</label>農薬取締法に基づく登録制</div>
+                        <div class="org-feature">
+                            病害虫防除に必須。環境配慮型農薬の開発進む。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">種苗会社（サカタのタネ、タキイ種苗等）</div>
+                        <div class="org-detail"><label>事業：</label>野菜・花卉種子、種苗の開発・販売</div>
+                        <div class="org-detail"><label>R&D：</label>品種改良、バイオテクノロジー</div>
+                        <div class="org-feature">
+                            農業の最上流。優良品種の開発が生産性向上の鍵。海外展開も活発。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第7層：小売・外食 -->
+        <div class="layer layer7">
+            <div class="layer-header">
+                <span>第7層：小売・外食・加工（最終消費者への接点）</span>
+                <span class="layer-badge">Retail & Food Service</span>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    <strong>役割：</strong>農畜産物・加工品を消費者に届ける最終段階。食の安全・品質管理を担保。
+                </div>
+                <div class="organizations">
+                    <div class="org-card">
+                        <div class="org-name">総合スーパー（イオン、イトーヨーカ堂等）</div>
+                        <div class="org-detail"><label>役割：</label>青果・精肉・鮮魚の大量販売</div>
+                        <div class="org-detail"><label>調達：</label>市場経由+産地直送の2本柱</div>
+                        <div class="org-feature">
+                            消費者への主要供給ルート。PB（プライベートブランド）で独自調達も展開。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">Aコープ（JA運営）</div>
+                        <div class="org-detail"><label>店舗数：</label>全国約1,000店</div>
+                        <div class="org-detail"><label>特徴：</label>地元農産物の直売所併設多数</div>
+                        <div class="org-feature">
+                            JAグループの小売チャネル。組合員・地域住民の生活を支える。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">道の駅・農産物直売所</div>
+                        <div class="org-detail"><label>数：</label>全国約1,200駅</div>
+                        <div class="org-detail"><label>機能：</label>生産者直売、地産地消</div>
+                        <div class="org-feature">
+                            中間流通を省いた直接販売。生産者の収益向上と消費者の新鮮野菜購入を実現。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">外食チェーン・飲食店</div>
+                        <div class="org-detail"><label>調達：</label>業務用卸、JA直取引</div>
+                        <div class="org-detail"><label>トレンド：</label>国産・産地明示へのニーズ増</div>
+                        <div class="org-feature">
+                            大量・安定調達が課題。地産地消型の飲食店も増加中。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">食品加工メーカー</div>
+                        <div class="org-detail"><label>業態：</label>冷凍食品、総菜、調味料製造</div>
+                        <div class="org-detail"><label>調達：</label>契約栽培、JA経由</div>
+                        <div class="org-feature">
+                            農産物の付加価値化。契約栽培により安定供給と品質確保を実現。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第8層：金融・保険・支援機関 -->
+        <div class="layer layer8">
+            <div class="layer-header">
+                <span>第8層：金融・保険・行政・支援機関（業界を支えるインフラ）</span>
+                <span class="layer-badge">Support & Infrastructure</span>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    <strong>役割：</strong>農林業への資金供給、リスク保障、政策支援、技術開発。業界の持続可能性を支える基盤。
+                </div>
+                <div class="organizations">
+                    <div class="org-card">
+                        <div class="org-name">農林水産省</div>
+                        <div class="org-detail"><label>役割：</label>農林水産政策の立案・執行</div>
+                        <div class="org-detail"><label>予算：</label>約2.3兆円（2024年度）</div>
+                        <div class="org-detail"><label>主要施策：</label>補助金、担い手育成、輸出促進</div>
+                        <div class="org-feature">
+                            農業改革、スマート農業推進、食料安全保障を担当。JA改革も主導。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">日本政策金融公庫（農林水産事業）</div>
+                        <div class="org-detail"><label>機能：</label>長期・低利の政策金融</div>
+                        <div class="org-detail"><label>融資対象：</label>認定農業者、新規就農者</div>
+                        <div class="org-feature">
+                            農業設備投資、経営改善資金を供給。民間金融の補完機能。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">農業共済組合（NOSAI）</div>
+                        <div class="org-detail"><label>事業：</label>農業災害補償（農業保険）</div>
+                        <div class="org-detail"><label>対象：</label>自然災害、病害虫、価格下落</div>
+                        <div class="org-feature">
+                            台風・干ばつ等の被害を補償。収入保険制度も開始。農業経営のセーフティネット。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">農研機構（国立研究開発法人）</div>
+                        <div class="org-detail"><label>機能：</label>農業技術開発・品種改良</div>
+                        <div class="org-detail"><label>実績：</label>コシヒカリ、ひとめぼれ等の開発</div>
+                        <div class="org-feature">
+                            最先端農業技術の研究開発。スマート農業、品種開発、土壌改良を推進。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">農業大学校（41道府県）</div>
+                        <div class="org-detail"><label>機能：</label>農業後継者の育成</div>
+                        <div class="org-detail"><label>卒業生就農率：</label>52.8%（2023年度）</div>
+                        <div class="org-feature">
+                            実践的な農業教育。2年間2,400時間の養成課程。即戦力の担い手を輩出。
+                        </div>
+                    </div>
+                    
+                    <div class="org-card">
+                        <div class="org-name">農業法人協会</div>
+                        <div class="org-detail"><label>会員：</label>約2,000法人</div>
+                        <div class="org-detail"><label>活動：</label>経営支援、政策提言、ネットワーク</div>
+                        <div class="org-feature">
+                            法人化支援、経営改善、人材マッチング。農業の企業化を後押し。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 業務フロー図 -->
+        <div class="flow-diagram">
+            <h3>🔄 農産物流通の業務プロセス（青果物の例）</h3>
+            <div class="flow-steps">
+                <div class="flow-step">生産者<br>（農家）<br>栽培・収穫</div>
+                <div class="flow-step">地域JA<br>集荷・選別<br>出荷調整</div>
+                <div class="flow-step">全農/経済連<br>広域流通<br>販売調整</div>
+                <div class="flow-step">卸売市場<br>せり取引<br>価格形成</div>
+                <div class="flow-step">仲卸業者<br>小分け<br>配送</div>
+                <div class="flow-step">小売店<br>スーパー<br>飲食店</div>
+                <div class="flow-step">消費者<br>購入<br>消費</div>
+            </div>
+            <p style="margin-top: 20px; color: #666; text-align: center;">※生産者の約50%がJAに出荷、JAの約80%が全農経由で市場へ流通</p>
+        </div>
+
+        <!-- 契約書類型セクション -->
+        <div class="contract-section">
+            <h3>📄 発生する契約書類型（業務プロセスごと）</h3>
+            <div class="contract-grid">
+                <div class="contract-item">
+                    <strong>【生産段階】</strong>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+                        <li>・農地賃貸借契約書</li>
+                        <li>・農地売買契約書</li>
+                        <li>・農作業委託契約書</li>
+                        <li>・種苗購入契約書</li>
+                        <li>・肥料・農薬購入契約書</li>
+                        <li>・農業機械リース契約書</li>
+                        <li>・農業機械売買契約書</li>
+                        <li>・施設園芸ハウス建設請負契約書</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-item">
+                    <strong>【JA・組合関連】</strong>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+                        <li>・組合員加入契約書</li>
+                        <li>・出資金払込契約書</li>
+                        <li>・農産物委託販売契約書</li>
+                        <li>・共同購入契約書</li>
+                        <li>・倉庫保管委託契約書</li>
+                        <li>・営農指導契約書</li>
+                        <li>・集出荷施設利用契約書</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-item">
+                    <strong>【流通・販売】</strong>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+                        <li>・農産物売買基本契約書</li>
+                        <li>・継続的売買契約書</li>
+                        <li>・契約栽培契約書</li>
+                        <li>・卸売委託契約書</li>
+                        <li>・運送委託契約書</li>
+                        <li>・冷蔵倉庫保管契約書</li>
+                        <li>・輸出取引契約書</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-item">
+                    <strong>【金融・保険】</strong>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+                        <li>・農業融資契約書（金銭消費貸借契約）</li>
+                        <li>・担保設定契約書（抵当権設定契約）</li>
+                        <li>・保証委託契約書</li>
+                        <li>・JA共済契約書</li>
+                        <li>・農業共済（NOSAI）加入契約書</li>
+                        <li>・収入保険契約書</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-item">
+                    <strong>【森林・林業】</strong>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+                        <li>・森林売買契約書</li>
+                        <li>・立木売買契約書</li>
+                        <li>・森林施業委託契約書</li>
+                        <li>・森林経営計画認定申請書</li>
+                        <li>・素材（丸太）売買契約書</li>
+                        <li>・林業作業請負契約書</li>
+                        <li>・森林組合組合員加入契約書</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-item">
+                    <strong>【雇用・人材】</strong>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+                        <li>・雇用契約書（正社員・パート）</li>
+                        <li>・外国人技能実習生受入契約書</li>
+                        <li>・特定技能外国人雇用契約書</li>
+                        <li>・季節労働者雇用契約書</li>
+                        <li>・農業研修生受入契約書</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-item">
+                    <strong>【補助金・行政】</strong>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+                        <li>・補助金交付申請書</li>
+                        <li>・補助事業実施計画書</li>
+                        <li>・認定農業者認定申請書</li>
+                        <li>・農業経営改善計画書</li>
+                        <li>・農地転用許可申請書</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-item">
+                    <strong>【6次産業化】</strong>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+                        <li>・加工委託契約書</li>
+                        <li>・OEM製造委託契約書</li>
+                        <li>・商標使用許諾契約書</li>
+                        <li>・EC販売委託契約書</li>
+                        <li>・観光農園運営委託契約書</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ソリューションセクション -->
+        <div class="solution-section">
+            <h3>💡 電子契約・AIレビュー・契約管理で解決できる課題</h3>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <h4>🖊️ 電子契約で解決できる課題</h4>
+                    <ul>
+                        <li>【紙・郵送の手間】農繁期に契約書を郵送・押印する時間がない</li>
+                        <li>【契約締結の遅延】複数の組合員からの押印回収に時間がかかる</li>
+                        <li>【コスト削減】印紙税（数万円×年間数百件）の負担削減</li>
+                        <li>【遠隔地対応】都市部の取引先や輸出先との迅速な契約締結</li>
+                        <li>【外国人雇用】技能実習生・特定技能外国人との迅速な契約</li>
+                        <li>【季節労働者】繁忙期の大量雇用契約を短期間で処理</li>
+                        <li>【補助金申請】行政への電子申請との連携で効率化</li>
+                        <li>【災害対応】台風・豪雨時でも契約業務を継続可能</li>
+                        <li>【BCP対策】JAの支店が被災しても契約業務を継続</li>
+                        <li>【ペーパーレス】倉庫の契約書保管スペースを削減</li>
+                    </ul>
+                </div>
+                
+                <div class="solution-card">
+                    <h4>🤖 AIレビューツールで解決できる課題</h4>
+                    <ul>
+                        <li>【法的リスク】農地法・農協法違反の条項を自動検出</li>
+                        <li>【知識不足】法務部門がない中小JAの契約書チェック負担</li>
+                        <li>【契約栽培トラブル】不利な買取価格条項の見落とし防止</li>
+                        <li>【賠償責任】損害賠償条項の妥当性を自動チェック</li>
+                        <li>【支払条件】不利な支払サイト（180日手形等）の検出</li>
+                        <li>【解除条項】一方的に不利な解除条件の発見</li>
+                        <li>【独占禁止法】優越的地位の濫用リスクの早期発見</li>
+                        <li>【輸出契約】インコタームズの誤記・不備を検出</li>
+                        <li>【外国人雇用】労働基準法違反の雇用条件を検出</li>
+                        <li>【組合規約】農協法に準拠しない条項の自動指摘</li>
+                        <li>【業務効率】契約書レビュー時間を80%削減</li>
+                    </ul>
+                </div>
+                
+                <div class="solution-card">
+                    <h4>📁 契約管理サービスで解決できる課題</h4>
+                    <ul>
+                        <li>【契約書紛失】倉庫に埋もれた契約書が見つからない</li>
+                        <li>【更新忘れ】農地賃貸借の自動更新忘れで農地を失う</li>
+                        <li>【期限管理】農業機械リース契約の返却期限を見逃す</li>
+                        <li>【一元管理】複数支店・事業所の契約書を統合管理</li>
+                        <li>【検索性向上】過去の類似契約をすぐに検索・参照</li>
+                        <li>【監査対応】農協監査での契約書提出を迅速化</li>
+                        <li>【補助金検査】行政検査時の契約書提示をスムーズに</li>
+                        <li>【担当者変更】人事異動時の契約引継ぎミス防止</li>
+                        <li>【取引先管理】契約相手の信用情報を一元管理</li>
+                        <li>【リスク管理】係争リスクのある契約を可視化</li>
+                        <li>【統計分析】契約種別・金額の統計分析で経営判断支援</li>
+                        <li>【バージョン管理】契約書の改訂履歴を自動記録</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 力関係マトリクス -->
+        <div class="flow-diagram">
+            <h3>⚖️ 力関係マトリクス（誰が誰に影響力を持つか）</h3>
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th>影響を与える側</th>
+                        <th>影響を受ける側</th>
+                        <th>影響力の強さ</th>
+                        <th>影響の内容</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>農林水産省</td>
+                        <td>JA全中・全農</td>
+                        <td class="strength-high">★★★ 非常に強い</td>
+                        <td>補助金・規制・改革方針の決定権</td>
+                    </tr>
+                    <tr>
+                        <td>JA全農</td>
+                        <td>地域JA</td>
+                        <td class="strength-high">★★★ 非常に強い</td>
+                        <td>販売ルート・資材供給・経営指導</td>
+                    </tr>
+                    <tr>
+                        <td>地域JA</td>
+                        <td>個人農家</td>
+                        <td class="strength-high">★★★ 非常に強い</td>
+                        <td>販路提供・金融・営農指導・資材供給</td>
+                    </tr>
+                    <tr>
+                        <td>卸売市場</td>
+                        <td>生産者・JA</td>
+                        <td class="strength-medium">★★☆ 強い</td>
+                        <td>価格形成・需給調整</td>
+                    </tr>
+                    <tr>
+                        <td>大手スーパー</td>
+                        <td>卸売市場・JA</td>
+                        <td class="strength-medium">★★☆ 強い</td>
+                        <td>大量発注・価格交渉力・PB開発</td>
+                    </tr>
+                    <tr>
+                        <td>農機メーカー</td>
+                        <td>個人農家</td>
+                        <td class="strength-medium">★★☆ 強い</td>
+                        <td>機械価格設定・技術革新・販売ルート</td>
+                    </tr>
+                    <tr>
+                        <td>農林中央金庫</td>
+                        <td>JA信連・地域JA</td>
+                        <td class="strength-high">★★★ 非常に強い</td>
+                        <td>資金供給・金利設定・金融指導</td>
+                    </tr>
+                    <tr>
+                        <td>全森連</td>
+                        <td>森林組合</td>
+                        <td class="strength-medium">★★☆ 強い</td>
+                        <td>技術指導・木材販売・政策支援</td>
+                    </tr>
+                    <tr>
+                        <td>消費者（最終需要）</td>
+                        <td>小売・外食</td>
+                        <td class="strength-low">★☆☆ 中程度</td>
+                        <td>購買行動・価格感応度</td>
+                    </tr>
+                    <tr>
+                        <td>農業法人</td>
+                        <td>地域JA</td>
+                        <td class="strength-low">★☆☆ 中程度（増加中）</td>
+                        <td>大規模生産・独自販路開拓で影響力増</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 業界の課題と展望 -->
+        <div class="flow-diagram">
+            <h3>🔍 業界の課題・トレンド・今後の展望</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: #fff3e0; padding: 20px; border-radius: 8px; border-left: 4px solid #f57c00;">
+                    <h4 style="color: #e65100; margin-bottom: 10px;">⚠️ 深刻な課題</h4>
+                    <ul style="color: #555; line-height: 1.8;">
+                        <li><strong>高齢化・担い手不足：</strong>基幹的農業従事者の平均年齢69.2歳、49歳以下は11.2%のみ</li>
+                        <li><strong>耕作放棄地の増加：</strong>約28万ha（埼玉県とほぼ同じ面積）が放棄状態</li>
+                        <li><strong>農業所得の低迷：</strong>小規模農家は年間所得100万円未満が多数</li>
+                        <li><strong>森林の荒廃：</strong>不在村所有者増加、間伐遅れによる土砂災害リスク</li>
+                        <li><strong>資材価格高騰：</strong>肥料・燃料の輸入依存で国際情勢の影響大</li>
+                        <li><strong>JA改革圧力：</strong>政府・規制改革会議からの組織刷新要求</li>
+                    </ul>
+                </div>
+                
+                <div style="background: #e3f2fd; padding: 20px; border-radius: 8px; border-left: 4px solid #1976d2;">
+                    <h4 style="color: #0d47a1; margin-bottom: 10px;">📈 最新トレンド</h4>
+                    <ul style="color: #555; line-height: 1.8;">
+                        <li><strong>スマート農業：</strong>自動運転トラクター、ドローン防除、AIによる生育診断</li>
+                        <li><strong>法人化・大規模化：</strong>農業法人が4.1万体、規模拡大で効率化</li>
+                        <li><strong>6次産業化：</strong>加工・直売・観光農園で付加価値創出</li>
+                        <li><strong>輸出拡大：</strong>政府目標2兆円（2030年）、青果物・和牛が牽引</li>
+                        <li><strong>有機農業：</strong>環境配慮型農業への転換、みどりの食料システム戦略</li>
+                        <li><strong>脱炭素：</strong>木質バイオマス、再エネ導入で温室効果ガス削減</li>
+                    </ul>
+                </div>
+                
+                <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; border-left: 4px solid #388e3c;">
+                    <h4 style="color: #1b5e20; margin-bottom: 10px;">🚀 今後の展望</h4>
+                    <ul style="color: #555; line-height: 1.8;">
+                        <li><strong>完全無人農業：</strong>2030年代にトラクター・田植機・コンバインの無人化実現</li>
+                        <li><strong>データ駆動型農業：</strong>気象・土壌データAI分析で収量30%増</li>
+                        <li><strong>都市農業の拡大：</strong>植物工場、屋上菜園で地産地消加速</li>
+                        <li><strong>外国人材の定着：</strong>特定技能制度拡充で労働力確保</li>
+                        <li><strong>ブロックチェーン：</strong>トレーサビリティ確保で食の安全強化</li>
+                        <li><strong>森林環境税活用：</strong>間伐・再造林促進で森林整備加速</li>
+                        <li><strong>カーボンクレジット：</strong>森林吸収源による収益化モデル構築</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-top: 30px; text-align: center; color: #666;">
+            <p style="margin-bottom: 10px;">📅 <strong>作成日：</strong>2026年2月10日</p>
+            <p style="margin-bottom: 10px;">📊 <strong>データソース：</strong>農林水産省、JA全中、全森連、経済産業省、各種業界統計</p>
+            <p><strong>備考：</strong>本資料は日本の農林業界の構造を網羅的に可視化したものです。契約業務のDX化（電子契約・AIレビュー・契約管理）により、業界全体の業務効率が大幅に向上する可能性があります。</p>
+        </div>
+    </div>
+</body>
+</html>
